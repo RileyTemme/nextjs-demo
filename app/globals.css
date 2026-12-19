@@ -1,26 +1,193 @@
-@import "tailwindcss";
-
+/* Minecraft theme generated with Claude Code, using only element selectors (no class names). */
+/* ===== Palette ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --dirt: #5b3d24;
+  --dirt-dark: #3a2616;
+  --dirt-deep: #24160c;
+  --stone-dark: #3b3b3b;
+  --stone-darker: #2a2a2a;
+  --stone-light: #8b8b8b;
+  --stone-lighter: #c6c6c6;
+  --grass: #5dbb3a;
+  --grass-bright: #8be05a;
+  --grass-dark: #2f6b1a;
+  --text: #f4e8d0;
+  --text-dim: #d3c3a3;
+  --bevel-light: rgba(255, 255, 255, 0.35);
+  --bevel-dark: rgba(0, 0, 0, 0.55);
+  --font-pixel-stack: var(--font-pixel), "Courier New", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ===== Base ===== */
+* { box-sizing: border-box; border-radius: 0; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { font-size: 16px; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background-color: var(--dirt-dark);
+  background-image:
+    linear-gradient(45deg, rgba(0,0,0,.18) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.18) 75%),
+    linear-gradient(45deg, rgba(0,0,0,.18) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.18) 75%),
+    linear-gradient(0deg, rgba(255,255,255,.04) 50%, transparent 50%);
+  background-size: 32px 32px, 32px 32px, 16px 16px;
+  background-position: 0 0, 16px 16px, 0 0;
+  font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  line-height: 1.6;
+}
+
+p { margin: 0 0 1rem; color: var(--text); }
+
+a { color: var(--grass-bright); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--grass-bright);
+  outline-offset: 2px;
+}
+
+/* ===== Headings ===== */
+h1, h2 {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  line-height: 1.4;
+  color: #fff;
+}
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 1.5rem;
+  text-shadow: 3px 3px 0 #000, 5px 5px 0 var(--grass-dark);
+}
+h2 { font-size: 1rem; text-shadow: 2px 2px 0 #000; }
+
+/* ===== Nav ===== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: var(--stone-dark);
+  border-top: 6px solid var(--grass);
+  border-bottom: 4px solid #000;
+  box-shadow: inset 0 3px 0 var(--bevel-light), 0 4px 0 var(--bevel-dark);
+}
+nav a {
+  font-family: var(--font-pixel-stack);
+  font-size: 0.7rem;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  background: var(--stone-light);
+  border: 3px solid #000;
+  color: #111;
+  box-shadow: inset 3px 3px 0 var(--bevel-light), inset -3px -3px 0 var(--bevel-dark);
+}
+nav a:hover {
+  background: var(--grass);
+  color: #0b1a05;
+}
+nav a:focus-visible { background: var(--grass-bright); color: #0b1a05; outline-color: #fff; }
+nav a:active { box-shadow: inset 3px 3px 0 var(--bevel-dark), inset -3px -3px 0 var(--bevel-light); }
+
+/* ===== Main layout ===== */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+main > div > a { display: inline-block; margin-bottom: 1.5rem; font-weight: bold; }
+
+/* ===== Lists / cards ===== */
+ul { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1.25rem; }
+li {
+  background: var(--stone-dark);
+  color: var(--text);
+  padding: 1rem 1.25rem;
+  border: 4px solid #000;
+  box-shadow: inset 4px 4px 0 var(--bevel-light), inset -4px -4px 0 var(--bevel-dark);
+}
+li p { margin: 0.5rem 0 0; color: var(--text); }
+li a { font-weight: bold; font-size: 1.1rem; color: var(--grass-bright); }
+li a:hover { color: #fff; background: var(--grass-dark); }
+
+/* ===== Category badge ===== */
+li span {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8rem;
+  color: #0b1a05;
+  background: var(--grass);
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 var(--bevel-light), inset -2px -2px 0 var(--bevel-dark);
+  vertical-align: middle;
+}
+
+/* ===== Forms ===== */
+form { display: grid; gap: 1rem; }
+label { display: block; font-weight: bold; color: var(--text); margin-bottom: 0.35rem; }
+
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--dirt-deep);
+  border: 4px solid #000;
+  box-shadow: inset 4px 4px 0 rgba(0,0,0,.6), inset -3px -3px 0 var(--bevel-light);
+}
+input[type="text"] { margin-bottom: 1rem; }
+textarea { min-height: 8rem; resize: vertical; }
+select { cursor: pointer; }
+option { background: var(--dirt-deep); color: var(--text); }
+input::placeholder, textarea::placeholder { color: var(--text-dim); opacity: 1; }
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  outline: 3px solid var(--grass-bright);
+  outline-offset: 0;
+  border-color: var(--grass-dark);
+}
+
+/* ===== Buttons ===== */
+button {
+  font-family: var(--font-pixel-stack);
+  font-size: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  color: #111;
+  background: var(--stone-light);
+  border: 4px solid #000;
+  box-shadow: inset 4px 4px 0 var(--bevel-light), inset -4px -4px 0 var(--bevel-dark);
+  cursor: pointer;
+}
+button:hover { background: var(--grass); color: #0b1a05; }
+button:active {
+  background: var(--stone-dark);
+  color: #fff;
+  box-shadow: inset 4px 4px 0 var(--bevel-dark), inset -4px -4px 0 var(--bevel-light);
+  transform: translateY(2px);
+}
+button[type="submit"] { background: var(--grass); color: #0b1a05; justify-self: start; }
+button[type="submit"]:hover { background: var(--grass-bright); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  h1 { font-size: 1.05rem; }
+  nav { gap: 0.5rem; padding: 0.75rem; }
+  nav a { font-size: 0.6rem; padding: 0.6rem 0.7rem; }
+  main { padding: 1.25rem 0.9rem 3rem; }
+  li { padding: 0.85rem; }
+  button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }

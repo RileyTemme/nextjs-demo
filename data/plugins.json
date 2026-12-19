@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "worldedit",
+    "name": "WorldEdit",
+    "category": "Building",
+    "description": "An in-game map editor for building and editing huge areas fast.",
+    "votes": 1
+  },
+  {
+    "slug": "chunky",
+    "name": "Chunky",
+    "category": "Performance",
+    "description": "Pre-generates chunks so the world doesn't lag while people explore.",
+    "votes": 0
+  },
+  {
+    "slug": "elitemobs",
+    "name": "EliteMobs",
+    "category": "Gameplay",
+    "description": "Adds elite mobs, bosses, and dungeons to the server.",
+    "votes": 0
+  },
+  {
+    "slug": "betterstructures",
+    "name": "BetterStructures",
+    "category": "World Gen",
+    "description": "Generates custom structures around the world for players to find.",
+    "votes": 0
+  },
+  {
+    "slug": "geysermc",
+    "name": "GeyserMC",
+    "category": "Compatibility",
+    "description": "Lets Bedrock players join a Java server.",
+    "votes": 0
+  }
+]
